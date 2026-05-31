@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Endurance Oderhohwo — Customer Service & Operations Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+/* ── VARIABLES ───────────────────────────────────────────── */
+:root {
+  --cream:       #FAF6F0;
+  --cream-dark:  #F2EBE0;
+  --parchment:   #EDE0CC;
+  --brown-deep:  #2C1A0E;
+  --brown-mid:   #5C3A1E;
+  --brown-light: #8B5E3C;
+  --terra:       #C0622F;
+  --terra-light: #D4845A;
+  --gold:        #B8922A;
+  --gold-light:  #D4AF50;
+  --gold-pale:   #F0D98A;
+  --ink:         #1A0F08;
+  --gray-warm:   #7A6655;
+  --shadow:      rgba(44,26,14,0.12);
+}
+
+/* ── RESET ───────────────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--brown-deep);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ───────────────────────────────────────── */
+.cursor {
+  width: 12px; height: 12px;
+  background: var(--terra);
+  border-radius: 50%;
+  position: fixed; top:0; left:0;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s ease;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  position: fixed; top:0; left:0;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: all 0.18s ease;
+  opacity: 0.7;
+}
+
+/* ── LOADING SCREEN ──────────────────────────────────────── */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--brown-deep);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 10000;
+  animation: loaderFadeOut 0.6s ease 2.2s forwards;
+}
+#loader .loader-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 6vw, 4rem);
+  color: var(--cream);
+  letter-spacing: 0.08em;
+  animation: loaderNameIn 0.8s ease 0.3s both;
+}
+#loader .loader-bar-wrap {
+  width: 200px; height: 2px;
+  background: rgba(255,255,255,0.15);
+  margin-top: 28px; border-radius: 2px;
+  overflow: hidden;
+}
+#loader .loader-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--terra));
+  width: 0%;
+  animation: loaderBar 1.6s ease 0.6s forwards;
+}
+#loader .loader-tag {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-top: 16px;
+  animation: loaderNameIn 0.8s ease 0.7s both;
+}
+@keyframes loaderFadeOut { to { opacity:0; visibility:hidden; } }
+@keyframes loaderNameIn  { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+@keyframes loaderBar     { to { width: 100%; } }
+
+/* ── PARTICLES ───────────────────────────────────────────── */
+#particles {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation: floatParticle linear infinite;
+}
+@keyframes floatParticle {
+  0%   { transform: translateY(100vh) scale(0); opacity:0; }
+  10%  { opacity: 0.4; }
+  90%  { opacity: 0.2; }
+  100% { transform: translateY(-10vh) scale(1); opacity:0; }
+}
+
+/* ── NAV ─────────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 18px 5vw;
+  display: flex; align-items: center; justify-content: space-between;
+  background: transparent;
+  transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+}
+nav.scrolled {
+  background: rgba(250,246,240,0.88);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgba(44,26,14,0.08);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--brown-deep);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.nav-links {
+  display: flex; gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brown-mid);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.25s;
+}
+.nav-links a::after {
+  content:'';
+  position: absolute; bottom: -3px; left:0; right:100%;
+  height: 1px; background: var(--terra);
+  transition: right 0.3s ease;
+}
+.nav-links a:hover { color: var(--terra); }
+.nav-links a:hover::after { right: 0; }
+.hamburger {
+  display: none;
+  flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 4px;
+}
+.hamburger span {
+  width: 24px; height: 1.5px;
+  background: var(--brown-deep);
+  transition: all 0.3s;
+}
+
+/* ── HERO ────────────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 120px 5vw 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg-text {
+  position: absolute;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(8rem, 22vw, 22rem);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(44,26,14,0.06);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.04em;
+}
+.hero-inner {
+  max-width: 900px; width: 100%;
+  position: relative; z-index: 2;
+}
+.hero-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 20px;
+  animation: fadeUp 0.8s ease 2.6s both;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-eyebrow::before {
+  content:'';
+  width: 36px; height: 1px;
+  background: var(--terra);
+  display: inline-block;
+}
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.2rem, 8vw, 7.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--brown-deep);
+  margin-bottom: 28px;
+  animation: fadeUp 0.9s ease 2.7s both;
+  position: relative;
+  display: inline-block;
+}
+.hero-name .shimmer-word {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    var(--brown-deep) 0%,
+    var(--brown-deep) 30%,
+    var(--gold-light) 50%,
+    var(--terra) 55%,
+    var(--brown-deep) 70%,
+    var(--brown-deep) 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmerSweep 3.5s ease 3.2s infinite;
+}
+@keyframes shimmerSweep {
+  0%   { background-position: 120% 0; }
+  100% { background-position: -40% 0; }
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--brown-light);
+  margin-bottom: 28px;
+  animation: fadeUp 0.9s ease 2.85s both;
+  line-height: 1.5;
+}
+.hero-oneliner {
+  font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+  color: var(--gray-warm);
+  max-width: 560px;
+  line-height: 1.75;
+  margin-bottom: 44px;
+  animation: fadeUp 0.9s ease 3s both;
+}
+.hero-cta {
+  display: flex; flex-wrap: wrap; gap: 14px;
+  animation: fadeUp 0.9s ease 3.1s both;
+}
+.btn-primary {
+  padding: 14px 32px;
+  background: var(--brown-deep);
+  color: var(--cream);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1.5px solid var(--brown-deep);
+  transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.btn-primary::before {
+  content:'';
+  position: absolute; inset:0;
+  background: var(--terra);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.btn-primary:hover::before { transform: scaleX(1); }
+.btn-primary span { position: relative; z-index:1; }
+.btn-secondary {
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--brown-deep);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1.5px solid var(--brown-mid);
+  transition: all 0.3s;
+}
+.btn-secondary:hover {
+  border-color: var(--terra);
+  color: var(--terra);
+}
+.hero-badges {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-top: 52px;
+  animation: fadeUp 0.9s ease 3.2s both;
+}
+.badge {
+  padding: 6px 14px;
+  border: 1px solid var(--parchment);
+  background: rgba(255,255,255,0.5);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--brown-mid);
+  backdrop-filter: blur(4px);
+}
+.hero-scroll {
+  position: absolute; bottom: 40px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column;
+  align-items: center; gap: 8px;
+  animation: fadeUp 1s ease 3.4s both;
+}
+.hero-scroll span {
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gray-warm);
+}
+.scroll-line {
+  width: 1px; height: 48px;
+  background: linear-gradient(to bottom, var(--terra), transparent);
+  animation: scrollPulse 1.8s ease infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { opacity: 1; transform: scaleY(1); }
+  50%      { opacity: 0.3; transform: scaleY(0.7); }
+}
+
+/* ── AVATAR ──────────────────────────────────────────────── */
+.hero-avatar {
+  position: absolute;
+  right: 5vw; top: 50%;
+  transform: translateY(-50%);
+  animation: fadeUp 1s ease 2.9s both;
+}
+.avatar-ring-outer {
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  border: 1px dashed rgba(184,146,42,0.4);
+  display: flex; align-items: center; justify-content: center;
+  animation: pulsRing 3s ease infinite;
+}
+.avatar-ring-mid {
+  width: 154px; height: 154px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(192,98,47,0.3);
+  display: flex; align-items: center; justify-content: center;
+  animation: pulsRing 3s ease 0.5s infinite;
+}
+.avatar-inner {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brown-deep), var(--brown-mid));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--gold-pale);
+  letter-spacing: -0.02em;
+  box-shadow: 0 8px 32px rgba(44,26,14,0.3);
+}
+@keyframes pulsRing {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.04); opacity: 0.6; }
+}
+
+/* ── SECTION BASE ────────────────────────────────────────── */
+section {
+  padding: 100px 5vw;
+  position: relative; z-index: 1;
+}
+section:nth-child(even) { background: var(--cream-dark); }
+.section-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-label::before {
+  content:'';
+  width: 28px; height: 1px;
+  background: var(--terra);
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--brown-deep);
+  margin-bottom: 56px;
+}
+.section-title em {
+  font-style: italic;
+  color: var(--terra);
+}
+
+/* ── REVEAL ANIMATION ────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.22s; }
+.reveal-delay-3 { transition-delay: 0.34s; }
+.reveal-delay-4 { transition-delay: 0.46s; }
+.reveal-delay-5 { transition-delay: 0.58s; }
+
+/* ── ABOUT ───────────────────────────────────────────────── */
+#about .about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.about-text p {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--brown-mid);
+  margin-bottom: 22px;
+}
+.about-text p strong {
+  color: var(--brown-deep);
+  font-weight: 600;
+}
+.about-highlight {
+  border-left: 3px solid var(--gold);
+  padding-left: 20px;
+  margin: 32px 0;
+}
+.about-highlight p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--brown-deep) !important;
+}
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.stat-card {
+  padding: 28px 24px;
+  background: var(--cream);
+  border: 1px solid var(--parchment);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.stat-card::before {
+  content:'';
+  position: absolute;
+  top:0; left:0; right:0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--terra), var(--gold));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px var(--shadow); }
+.stat-card:hover::before { transform: scaleX(1); }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--brown-deep);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-num span { color: var(--terra); }
+.stat-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--gray-warm);
+  text-transform: uppercase;
+}
+
+/* ── SKILLS ──────────────────────────────────────────────── */
+#skills .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 60px;
+}
+.skill-group {
+  padding: 32px 28px;
+  background: var(--cream);
+  border: 1px solid var(--parchment);
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative; overflow: hidden;
+}
+.skill-group::after {
+  content:'';
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  transition: border-color 0.4s;
+  pointer-events: none;
+}
+.skill-group:hover::after { border-color: var(--terra); }
+.skill-group:hover { transform: translateY(-4px); box-shadow: 0 12px 36px var(--shadow); }
+.skill-group-icon {
+  font-size: 1.6rem;
+  margin-bottom: 14px;
+}
+.skill-group-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--brown-deep);
+  margin-bottom: 16px;
+}
+.skill-tags {
+  display: flex; flex-wrap: wrap; gap: 7px;
+}
+.skill-tag {
+  padding: 4px 11px;
+  background: var(--cream-dark);
+  border: 1px solid var(--parchment);
+  font-size: 0.72rem;
+  color: var(--brown-mid);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: all 0.25s;
+}
+.skill-tag:hover {
+  background: var(--brown-deep);
+  color: var(--cream);
+  border-color: var(--brown-deep);
+}
+
+/* Skill bars */
+.skill-bars { margin-top: 50px; }
+.skill-bars-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--brown-deep);
+  margin-bottom: 32px;
+}
+.skill-bar-item { margin-bottom: 24px; }
+.skill-bar-header {
+  display: flex; justify-content: space-between;
+  margin-bottom: 8px;
+}
+.skill-bar-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--brown-deep);
+  letter-spacing: 0.05em;
+}
+.skill-bar-pct {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--terra);
+}
+.skill-bar-track {
+  height: 5px;
+  background: var(--parchment);
+  border-radius: 0;
+  overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--terra), var(--gold));
+  border-radius: 0;
+  transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── EXPERIENCE ──────────────────────────────────────────── */
+#experience .exp-timeline {
+  position: relative;
+  padding-left: 48px;
+}
+#experience .exp-timeline::before {
+  content:'';
+  position: absolute;
+  left: 7px; top: 8px; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--terra), transparent);
+}
+.exp-item {
+  position: relative;
+  margin-bottom: 56px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--parchment);
+}
+.exp-item:last-child { border-bottom: none; margin-bottom: 0; }
+.exp-dot {
+  position: absolute;
+  left: -48px; top: 6px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 2px solid var(--terra);
+  transition: background 0.3s;
+}
+.exp-item:hover .exp-dot { background: var(--terra); }
+.exp-meta {
+  display: flex; flex-wrap: wrap;
+  align-items: baseline; gap: 12px;
+  margin-bottom: 6px;
+}
+.exp-role {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--brown-deep);
+}
+.exp-company {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terra);
+}
+.exp-dates {
+  font-size: 0.75rem;
+  color: var(--gray-warm);
+  font-style: italic;
+  margin-bottom: 18px;
+}
+.exp-bullets {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.exp-bullets li {
+  font-size: 0.88rem;
+  color: var(--brown-mid);
+  line-height: 1.65;
+  padding-left: 16px;
+  position: relative;
+}
+.exp-bullets li::before {
+  content: '—';
+  position: absolute; left: 0;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* ── PROJECTS (PORTFOLIO HIGHLIGHTS) ────────────────────── */
+#projects .proj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.proj-card {
+  padding: 36px 32px;
+  background: var(--cream);
+  border: 1px solid var(--parchment);
+  position: relative; overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+.proj-card::before {
+  content:'';
+  position: absolute; inset:0;
+  border: 2px solid transparent;
+  transition: border-color 0.4s;
+  pointer-events: none;
+}
+.proj-glow {
+  position: absolute; inset:0;
+  background: radial-gradient(circle at 50% 50%, rgba(192,98,47,0.08) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.proj-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(44,26,14,0.15); }
+.proj-card:hover::before { border-color: var(--terra); }
+.proj-card:hover .proj-glow { opacity: 1; }
+.proj-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(44,26,14,0.1);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.proj-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--brown-deep);
+  margin-bottom: 12px;
+}
+.proj-desc {
+  font-size: 0.88rem;
+  color: var(--gray-warm);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.proj-tags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.proj-tag {
+  padding: 3px 10px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--terra);
+  color: var(--terra);
+}
+.proj-metric {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--terra);
+  margin-bottom: 4px;
+}
+.proj-metric-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray-warm);
+  margin-bottom: 14px;
+}
+
+/* ── CERTIFICATIONS ──────────────────────────────────────── */
+#certifications {
+  background: var(--brown-deep);
+  color: var(--cream);
+}
+#certifications .section-label { color: var(--gold-light); }
+#certifications .section-label::before { background: var(--gold-light); }
+#certifications .section-title { color: var(--cream); }
+#certifications .section-title em { color: var(--gold-light); }
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.cert-card {
+  padding: 32px 28px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.04);
+  transition: all 0.3s;
+  position: relative; overflow: hidden;
+}
+.cert-card::before {
+  content:'';
+  position: absolute; top:0; left:0; right:0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--terra), var(--gold));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s;
+}
+.cert-card:hover::before { transform: scaleX(1); }
+.cert-card:hover {
+  background: rgba(255,255,255,0.08);
+  transform: translateY(-4px);
+}
+.cert-icon { font-size: 1.8rem; margin-bottom: 16px; }
+.cert-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.cert-issuer {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 6px;
+}
+.cert-date {
+  font-size: 0.7rem;
+  color: var(--gold-light);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ── CONTACT ─────────────────────────────────────────────── */
+#contact {
+  background: var(--cream);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.contact-info-text {
+  font-size: 1rem;
+  color: var(--brown-mid);
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+.contact-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--cream-dark);
+  border: 1px solid var(--parchment);
+  transition: all 0.3s;
+  text-decoration: none;
+}
+.contact-item:hover {
+  border-color: var(--terra);
+  transform: translateX(6px);
+}
+.contact-item-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.contact-item-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 4px;
+}
+.contact-item-value {
+  font-size: 0.92rem;
+  color: var(--brown-deep);
+  font-weight: 500;
+}
+.contact-form-side {
+  padding: 40px 36px;
+  background: var(--brown-deep);
+  color: var(--cream);
+}
+.contact-form-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+.contact-form-sub {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+.form-group { margin-bottom: 18px; }
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--cream);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.3s;
+  resize: vertical;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255,255,255,0.3);
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--gold-light);
+}
+.form-group textarea { min-height: 110px; }
+.form-submit {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, var(--terra), var(--gold));
+  color: var(--cream);
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+.form-submit:hover { opacity: 0.88; }
+
+/* ── FOOTER ──────────────────────────────────────────────── */
+footer {
+  background: var(--ink);
+  padding: 36px 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.5);
+}
+.footer-copy {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.1em;
+}
+
+/* ── KEYFRAMES ───────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:none; }
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero-avatar { display: none; }
+  #about .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-stats { grid-template-columns: 1fr 1fr; }
+  .exp-bullets { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+}
+@media (max-width: 640px) {
+  .nav-links { display: none; flex-direction: column; gap: 20px;
+    position: fixed; inset:0; background: var(--cream);
+    align-items: center; justify-content: center;
+    z-index: 999;
+  }
+  .nav-links.open { display: flex; }
+  .hamburger { display: flex; }
+  .about-stats { grid-template-columns: 1fr 1fr; }
+  section { padding: 72px 6vw; }
+  body { cursor: auto; }
+  .cursor, .cursor-ring { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="loader-name">Endurance</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-tag">Loading Portfolio</div>
+</div>
+
+<!-- PARTICLES -->
+<div id="particles"></div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">EO</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Highlights</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-text">EO</div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Customer Service Professional</div>
+    <h1 class="hero-name">
+      <span class="shimmer-word">Endurance</span><br>Oderhohwo
+    </h1>
+    <div class="hero-title">Operations Manager → Customer Experience Specialist</div>
+    <p class="hero-oneliner">
+      Five years of turning customer problems into resolved cases,
+      managing operations at scale, and building the kind of service
+      people remember — now bringing that energy to your team.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary"><span>Get In Touch</span></a>
+      <a href="#experience" class="btn-secondary">View Experience</a>
+    </div>
+    <div class="hero-badges">
+      <span class="badge">🏆 HubSpot Certified</span>
+      <span class="badge">📋 Executive VA Certified</span>
+      <span class="badge">🌍 Lagos, Nigeria</span>
+      <span class="badge">💼 Available July 2026</span>
+      <span class="badge">🔄 Remote & Onsite</span>
+    </div>
+  </div>
+  <div class="hero-avatar">
+    <div class="avatar-ring-outer">
+      <div class="avatar-ring-mid">
+        <div class="avatar-inner">EO</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label reveal">About Me</div>
+  <h2 class="section-title reveal reveal-delay-1">More than a <em>job title.</em><br>A track record.</h2>
+  <div class="about-grid">
+    <div class="about-text reveal reveal-delay-2">
+      <p>I am a customer service and operations professional based in <strong>Lagos, Nigeria</strong> with over five years of hands-on experience managing client interactions, resolving complaints, supervising teams, and coordinating daily operations across retail, hospitality, and food production environments.</p>
+      <div class="about-highlight">
+        <p>"I do not just respond to problems — I own them from first contact to full resolution, and I do not let go until they are closed."</p>
+      </div>
+      <p>My work has spanned frontline cashiering, gaming operations, retail customer service, and production management — each role building a deeper understanding of what it truly takes to deliver excellent client experiences under real pressure, with real consequences.</p>
+      <p>I am <strong>HubSpot Sales Hub Certified</strong>, hold an <strong>Executive VA Certification</strong> from Jobberman Nigeria and She Leads Africa, and an <strong>EF SET English Certificate</strong>. I am seeking a customer service, operations, or admin role where I can grow professionally and contribute meaningfully from day one.</p>
+    </div>
+    <div class="about-stats reveal reveal-delay-3">
+      <div class="stat-card">
+        <div class="stat-num">5<span>+</span></div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">177</div>
+        <div class="stat-label">Cases Resolved — 100%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">₦17.9<span>M</span></div>
+        <div class="stat-label">Sales Data Managed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">70<span>%</span></div>
+        <div class="stat-label">Waste Reduction Achieved</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">15</div>
+        <div class="stat-label">Staff Team Supervised</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Professional Certifications</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label reveal">What I Bring</div>
+  <h2 class="section-title reveal reveal-delay-1">Skills & <em>Competencies</em></h2>
+
+  <div class="skills-grid">
+    <div class="skill-group reveal reveal-delay-1">
+      <div class="skill-group-icon">🎯</div>
+      <div class="skill-group-title">Customer Service</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Complaint Resolution</span>
+        <span class="skill-tag">Client Support</span>
+        <span class="skill-tag">Conflict De-escalation</span>
+        <span class="skill-tag">Retention Focus</span>
+        <span class="skill-tag">Multi-Channel Comms</span>
+        <span class="skill-tag">Follow-Through</span>
+      </div>
+    </div>
+    <div class="skill-group reveal reveal-delay-2">
+      <div class="skill-group-icon">⚙️</div>
+      <div class="skill-group-title">Operations & Admin</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Team Supervision</span>
+        <span class="skill-tag">Workflow Management</span>
+        <span class="skill-tag">Vendor Coordination</span>
+        <span class="skill-tag">Scheduling</span>
+        <span class="skill-tag">Inventory Management</span>
+        <span class="skill-tag">Process Improvement</span>
+      </div>
+    </div>
+    <div class="skill-group reveal reveal-delay-3">
+      <div class="skill-group-icon">💻</div>
+      <div class="skill-group-title">Digital Tools & CRM</div>
+      <div class="skill-tags">
+        <span class="skill-tag">HubSpot CRM</span>
+        <span class="skill-tag">Freshdesk</span>
+        <span class="skill-tag">Google Sheets</span>
+        <span class="skill-tag">MS Excel</span>
+        <span class="skill-tag">Gmail & Outlook</span>
+        <span class="skill-tag">Lumi Business</span>
+      </div>
+    </div>
+    <div class="skill-group reveal reveal-delay-4">
+      <div class="skill-group-icon">🤝</div>
+      <div class="skill-group-title">Virtual Assistance</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Email Management</span>
+        <span class="skill-tag">Calendar Coordination</span>
+        <span class="skill-tag">Data Entry</span>
+        <span class="skill-tag">Internet Research</span>
+        <span class="skill-tag">Admin Support</span>
+        <span class="skill-tag">Remote Collaboration</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="skill-bars reveal reveal-delay-2">
+    <div class="skill-bars-title">Proficiency Levels</div>
+    <div class="skill-bar-item">
+      <div class="skill-bar-header">
+        <span class="skill-bar-name">Customer Service & Complaint Resolution</span>
+        <span class="skill-bar-pct">92%</span>
+      </div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="92"></div></div>
+    </div>
+    <div class="skill-bar-item">
+      <div class="skill-bar-header">
+        <span class="skill-bar-name">Operations Coordination & Team Management</span>
+        <span class="skill-bar-pct">88%</span>
+      </div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="88"></div></div>
+    </div>
+    <div class="skill-bar-item">
+      <div class="skill-bar-header">
+        <span class="skill-bar-name">HubSpot CRM & Digital Tools</span>
+        <span class="skill-bar-pct">80%</span>
+      </div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="80"></div></div>
+    </div>
+    <div class="skill-bar-item">
+      <div class="skill-bar-header">
+        <span class="skill-bar-name">Administrative Support & Documentation</span>
+        <span class="skill-bar-pct">85%</span>
+      </div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="85"></div></div>
+    </div>
+    <div class="skill-bar-item">
+      <div class="skill-bar-header">
+        <span class="skill-bar-name">Written & Verbal Communication</span>
+        <span class="skill-bar-pct">82%</span>
+      </div>
+      <div class="skill-bar-track"><div class="skill-bar-fill" data-pct="82"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label reveal">Career History</div>
+  <h2 class="section-title reveal reveal-delay-1">Work <em>Experience</em></h2>
+
+  <div class="exp-timeline">
+
+    <div class="exp-item reveal reveal-delay-1">
+      <div class="exp-dot"></div>
+      <div class="exp-meta">
+        <div class="exp-role">Production & Operations Manager</div>
+        <div class="exp-company">Bomas Food Restaurant</div>
+      </div>
+      <div class="exp-dates">March 2025 – June 2026 · Delta State, Nigeria</div>
+      <ul class="exp-bullets">
+        <li>Directed end-to-end daily operations for a high-volume production environment</li>
+        <li>Supervised and coordinated a team of 15 staff across multiple functions</li>
+        <li>Primary point of contact for all customer-facing issues and complaints</li>
+        <li>Managed 177 operational cases to 100% completion — zero pending</li>
+        <li>Monitored ₦17,944,450 in gross sales on the Lumi Business platform</li>
+        <li>Tracked 4,921 transactions and 121 product inventory lines daily</li>
+        <li>Reduced operational waste by 70% through independent process redesign</li>
+        <li>Coordinated vendors, suppliers, and managed 71 low-stock alerts</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal reveal-delay-2">
+      <div class="exp-dot"></div>
+      <div class="exp-meta">
+        <div class="exp-role">Customer Service & Cash Operations Officer</div>
+        <div class="exp-company">Emporium Super Center</div>
+      </div>
+      <div class="exp-dates">January 2023 – December 2024 · Delta State, Nigeria</div>
+      <ul class="exp-bullets">
+        <li>Managed high-volume daily customer interactions and inquiries</li>
+        <li>Resolved billing disputes and payment queries professionally</li>
+        <li>Zero discrepancy record across full two-year tenure</li>
+        <li>Processed transactions via POS with full cash accountability</li>
+        <li>Maintained accurate customer records and transaction documentation</li>
+        <li>Coordinated with internal teams to resolve escalated issues</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal reveal-delay-3">
+      <div class="exp-dot"></div>
+      <div class="exp-meta">
+        <div class="exp-role">Cashier & Gaming Operations Attendant</div>
+        <div class="exp-company">Magbet Super Slot – Delta Mall</div>
+      </div>
+      <div class="exp-dates">2021 – 2023 · Delta State, Nigeria</div>
+      <ul class="exp-bullets">
+        <li>Delivered frontline customer service in a high-traffic mall environment</li>
+        <li>Managed cash transactions, wallet top-ups, and payouts daily</li>
+        <li>Maintained accurate shift records and handover documentation</li>
+        <li>Built rapport with repeat clients — strong retention mindset</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS / HIGHLIGHTS -->
+<section id="projects">
+  <div class="section-label reveal">Portfolio Highlights</div>
+  <h2 class="section-title reveal reveal-delay-1">Real Results,<br><em>Real Evidence</em></h2>
+
+  <div class="proj-grid">
+
+    <div class="proj-card reveal reveal-delay-1">
+      <div class="proj-glow"></div>
+      <div class="proj-metric">177</div>
+      <div class="proj-metric-label">Cases Resolved</div>
+      <div class="proj-title">100% Case Resolution System</div>
+      <div class="proj-desc">Managed and closed 177 operational cases through a live digital dashboard with zero left pending — full ownership from first contact to resolution at Bomas Food Restaurant.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Case Management</span>
+        <span class="proj-tag">Follow-Through</span>
+        <span class="proj-tag">Dashboard</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal reveal-delay-2">
+      <div class="proj-glow"></div>
+      <div class="proj-metric">70%</div>
+      <div class="proj-metric-label">Waste Reduced</div>
+      <div class="proj-title">Operations Process Redesign</div>
+      <div class="proj-desc">Independently identified inefficiencies and redesigned operational workflows at Bomas Food Restaurant — achieving a 70% reduction in waste through systematic process improvement.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Process Improvement</span>
+        <span class="proj-tag">Operations</span>
+        <span class="proj-tag">Initiative</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal reveal-delay-3">
+      <div class="proj-glow"></div>
+      <div class="proj-metric">0</div>
+      <div class="proj-metric-label">Discrepancies — 2 Years</div>
+      <div class="proj-title">Perfect Record Management</div>
+      <div class="proj-desc">Maintained a zero cash discrepancy record across the full two-year tenure at Emporium Super Center — processing high-volume daily transactions with complete accuracy and accountability.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Accuracy</span>
+        <span class="proj-tag">Cash Management</span>
+        <span class="proj-tag">Records</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal reveal-delay-4">
+      <div class="proj-glow"></div>
+      <div class="proj-metric">48hr</div>
+      <div class="proj-metric-label">CRM Certified</div>
+      <div class="proj-title">HubSpot CRM Live Practice</div>
+      <div class="proj-desc">Completed HubSpot Sales Hub certification within 48 hours, then immediately practiced live — creating contact records, raising support tickets, managing pipelines, and tracking deals on the active dashboard.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">HubSpot CRM</span>
+        <span class="proj-tag">Tickets</span>
+        <span class="proj-tag">Pipeline</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal reveal-delay-5">
+      <div class="proj-glow"></div>
+      <div class="proj-metric">₦17.9M</div>
+      <div class="proj-metric-label">Sales Managed</div>
+      <div class="proj-title">Live Business Dashboard Management</div>
+      <div class="proj-desc">Monitored and managed ₦17,944,450 in gross sales data, 4,921 transactions, and 121 product lines on the Lumi Business platform — generating reports and supporting management decisions with real-time data.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Dashboard</span>
+        <span class="proj-tag">Analytics</span>
+        <span class="proj-tag">Reporting</span>
+      </div>
+    </div>
+
+    <div class="proj-card reveal reveal-delay-1">
+      <div class="proj-glow"></div>
+      <div class="proj-num">03</div>
+      <div class="proj-title">Three Certifications While Working Full Time</div>
+      <div class="proj-desc">Earned HubSpot Sales Hub, Executive VA (Jobberman & She Leads Africa), and EF SET English certificates simultaneously while working as Production Manager — demonstrating self-discipline, initiative, and commitment to growth.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Self-Development</span>
+        <span class="proj-tag">Initiative</span>
+        <span class="proj-tag">Growth</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label reveal">Credentials</div>
+  <h2 class="section-title reveal reveal-delay-1">Certifications &<br><em>Training</em></h2>
+
+  <div class="cert-grid">
+    <div class="cert-card reveal reveal-delay-1">
+      <div class="cert-icon">🏆</div>
+      <div class="cert-name">HubSpot Sales Hub Software Certification</div>
+      <div class="cert-issuer">HubSpot Academy</div>
+      <div class="cert-date">May 2026 — June 2027</div>
+    </div>
+    <div class="cert-card reveal reveal-delay-2">
+      <div class="cert-icon">🎓</div>
+      <div class="cert-name">Executive Virtual Assistant Certification</div>
+      <div class="cert-issuer">Jobberman Nigeria & She Leads Africa · Young Nigeria Works</div>
+      <div class="cert-date">April 2026</div>
+    </div>
+    <div class="cert-card reveal reveal-delay-3">
+      <div class="cert-icon">🌍</div>
+      <div class="cert-name">EF SET English Certificate — B1 Intermediate</div>
+      <div class="cert-issuer">EF Standard English Test · Writing: B2 Upper Intermediate</div>
+      <div class="cert-date">May 2026</div>
+    </div>
+    <div class="cert-card reveal reveal-delay-4">
+      <div class="cert-icon">🍽️</div>
+      <div class="cert-name">Food Safety & Hospitality Management</div>
+      <div class="cert-issuer">Online Certification · Service Standards & Compliance</div>
+      <div class="cert-date">2024</div>
+    </div>
+    <div class="cert-card reveal reveal-delay-5">
+      <div class="cert-icon">🌱</div>
+      <div class="cert-name">Agricultural Investment & Entrepreneurship</div>
+      <div class="cert-issuer">Zethar Skills and Empowerment Center · Certificate of Merit</div>
+      <div class="cert-date">May 2017</div>
+    </div>
+    <div class="cert-card reveal reveal-delay-1">
+      <div class="cert-icon">🎓</div>
+      <div class="cert-name">National Diploma (ND)</div>
+      <div class="cert-issuer">Delta State Polytechnic, Oghara</div>
+      <div class="cert-date">2017 — 2018</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label reveal">Let's Connect</div>
+  <h2 class="section-title reveal reveal-delay-1">Ready to <em>Work Together?</em></h2>
+
+  <div class="contact-grid">
+    <div class="reveal reveal-delay-2">
+      <p class="contact-info-text">
+        I am available for customer service, operations, administrative support, and virtual assistant roles — onsite in Lagos, hybrid, or fully remote. Available to resume <strong>July 2026.</strong>
+      </p>
+      <div class="contact-items">
+        <a href="mailto:Enddybliss123@gmail.com" class="contact-item">
+          <span class="contact-item-icon">✉️</span>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">Enddybliss123@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+2347087847050" class="contact-item">
+          <span class="contact-item-icon">📞</span>
+          <div>
+            <div class="contact-item-label">Phone / WhatsApp</div>
+            <div class="contact-item-value">07087847050</div>
+          </div>
+        </a>
+        <div class="contact-item">
+          <span class="contact-item-icon">📍</span>
+          <div>
+            <div class="contact-item-label">Location</div>
+            <div class="contact-item-value">Lagos, Nigeria · Open to Remote Globally</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-icon">📅</span>
+          <div>
+            <div class="contact-item-label">Availability</div>
+            <div class="contact-item-value">July 2026 · Full-Time</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-side reveal reveal-delay-3">
+      <div class="contact-form-title">Send a Message</div>
+      <div class="contact-form-sub">Have a role in mind? I would love to hear from you.</div>
+      <div class="form-group">
+        <input type="text" placeholder="Your Name">
+      </div>
+      <div class="form-group">
+        <input type="email" placeholder="Your Email">
+      </div>
+      <div class="form-group">
+        <input type="text" placeholder="Subject / Role">
+      </div>
+      <div class="form-group">
+        <textarea placeholder="Your message..."></textarea>
+      </div>
+      <button class="form-submit" onclick="handleFormSubmit(this)">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Oderhohwo Endurance Favour</div>
+  <div class="footer-copy">Customer Service · Operations · Administration · Lagos, Nigeria</div>
+</footer>
+
+<script>
+// ── CURSOR ────────────────────────────────────────────────────
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animCursor() {
+  if (cursor) { cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; }
+  rx += (mx - rx) * 0.14;
+  ry += (my - ry) * 0.14;
+  if (ring) { ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; }
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('a, button, .proj-card, .cert-card, .stat-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { if(ring) { ring.style.transform = 'translate(-50%,-50%) scale(1.7)'; ring.style.opacity = '1'; } });
+  el.addEventListener('mouseleave', () => { if(ring) { ring.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.opacity = '0.7'; } });
+});
+
+// ── PARTICLES ─────────────────────────────────────────────────
+const pContainer = document.getElementById('particles');
+const pColors = ['#C0622F','#B8922A','#8B5E3C','#D4AF50','#5C3A1E'];
+for (let i = 0; i < 28; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random() * 5 + 2;
+  const left = Math.random() * 100;
+  const dur  = Math.random() * 20 + 15;
+  const del  = Math.random() * 15;
+  const col  = pColors[Math.floor(Math.random() * pColors.length)];
+  p.style.cssText = `width:${size}px;height:${size}px;left:${left}%;background:${col};animation-duration:${dur}s;animation-delay:${del}s;`;
+  pContainer.appendChild(p);
+}
+
+// ── NAV SCROLL ────────────────────────────────────────────────
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── HAMBURGER ─────────────────────────────────────────────────
+const ham = document.getElementById('hamburger');
+const navL = document.getElementById('navLinks');
+ham.addEventListener('click', () => navL.classList.toggle('open'));
+navL.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navL.classList.remove('open')));
+
+// ── SCROLL REVEAL ─────────────────────────────────────────────
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => revealObs.observe(el));
+
+// ── SKILL BARS ────────────────────────────────────────────────
+const bars = document.querySelectorAll('.skill-bar-fill');
+const barObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.width = e.target.dataset.pct + '%';
+      barObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.4 });
+bars.forEach(b => barObs.observe(b));
+
+// ── FORM ──────────────────────────────────────────────────────
+function handleFormSubmit(btn) {
+  const inputs = btn.closest('.contact-form-side').querySelectorAll('input, textarea');
+  let valid = true;
+  inputs.forEach(i => { if(!i.value.trim()) valid = false; });
+  if (!valid) { btn.textContent = 'Please fill all fields'; setTimeout(() => { btn.textContent = 'Send Message →'; }, 2200); return; }
+  btn.textContent = 'Message Sent ✓';
+  btn.style.background = 'linear-gradient(135deg, #1A7A4A, #2E9E60)';
+  inputs.forEach(i => i.value = '');
+  setTimeout(() => {
+    btn.textContent = 'Send Message →';
+    btn.style.background = '';
+  }, 3500);
+}
+
+// ── SMOOTH ANCHOR ─────────────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+});
+</script>
+</body>
+</html>
